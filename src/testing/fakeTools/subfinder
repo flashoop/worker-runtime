@@ -1,0 +1,9 @@
+#!/bin/bash
+# Test stand-in for subfinder: contacts nothing. Prints two subdomains of the domain and one
+# name outside it. No test runs it; it is here for manual runs with
+# the test fixtures (FAKE_TOOLS), so a session's subfinder contacts nothing.
+echo "argv: $*" >&2
+IFS= read -r domain
+printf '{"host":"www.%s","input":"%s","source":"crtsh"}\n' "$domain" "$domain"
+printf '{"host":"api.%s","input":"%s","source":"hackertarget"}\n' "$domain" "$domain"
+printf '{"host":"unrelated.invalid","input":"%s","source":"crtsh"}\n' "$domain"

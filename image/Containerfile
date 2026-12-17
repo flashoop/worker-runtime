@@ -1,0 +1,28 @@
+# worker-runtime worker image, as a local OCI container: the same image/build.sh that Packer runs on a
+# cloud VM, with TARGET_ENV=container (same core install, no VM hardening). For reproducing and
+# checking the image locally; no cloud account involved.
+#
+#   podman build -f image/Containerfile -t worker-runtime:4 image/
+#   podman run --rm worker-runtime:4 verify-env.sh
+#
+# A skill tree is mounted read-only at runtime (as $PAI_DIR), never baked in. No key or token is
+# put in the image.
+FROM docker.io/library/ubuntu:24.04
+
+COPY build.sh /tmp/worker-runtime-build/build.sh
+RUN TARGET_ENV=container bash /tmp/worker-runtime-build/build.sh \
+  && rm -rf /tmp/worker-runtime-build /var/lib/apt/lists/*
+
+COPY --chmod=755 verify-env.sh /opt/worker-runtime-image/verify-env.sh
+
+ENV PATH=/opt/worker-runtime-image:/opt/tools/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+  HOME=/var/lib/worker-runtime \
+  PAI_DIR=/var/lib/worker-runtime/.claude \
+  TOOLS_BIN=/opt/tools/bin \
+  WORDLISTS_DIR=/opt/wordlists \
+  DISABLE_AUTOUPDATER=1 \
+  CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
+
+USER lab
+WORKDIR /var/lib/worker-runtime
+CMD ["bash"]

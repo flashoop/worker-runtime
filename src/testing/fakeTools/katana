@@ -1,0 +1,10 @@
+#!/bin/bash
+# Test stand-in for katana: contacts nothing. Prints two endpoints under the start URL's host
+# and one on another host. No test runs it; it is here for manual runs with
+# the test fixtures (FAKE_TOOLS), so a session's katana contacts nothing.
+echo "argv: $*" >&2
+IFS= read -r start
+base="${start%/}"
+printf '{"request":{"method":"GET","endpoint":"%s/login","source":"%s"},"response":{"status_code":200}}\n' "$base" "$start"
+printf '{"request":{"method":"GET","endpoint":"%s/api/v1/users","source":"%s"},"response":{"status_code":401}}\n' "$base" "$start"
+printf '{"request":{"method":"GET","endpoint":"https://cdn.outside.invalid/x.js","source":"%s"},"response":{"status_code":200}}\n' "$start"

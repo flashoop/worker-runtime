@@ -1,0 +1,50 @@
+{
+  "name": "@flashoop/worker-runtime",
+  "version": "0.1.0",
+  "description": "Ephemeral cloud worker runtime for authorized security agents: WorkerProtocol v1, a sandboxed Claude Code worker, cloud provisioners (Vultr, AWS, GCP) and the worker image",
+  "license": "Apache-2.0",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/flashoop/worker-runtime.git"
+  },
+  "exports": {
+    "./protocol": "./src/protocol.ts",
+    "./redact": "./src/redact.ts",
+    "./scope": "./src/scope.ts",
+    "./image": "./src/image.ts",
+    "./provision": "./src/provision/index.ts",
+    "./clouds": "./src/provision/clouds.ts",
+    "./cloud-init": "./src/provision/cloudInit.ts",
+    "./bundle": "./src/provision/bundle.ts",
+    "./testing": "./src/testing/index.ts",
+    "./testing/noRealNet": "./src/testing/noRealNet.ts"
+  },
+  "files": [
+    "src",
+    "image",
+    "examples",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "bun": ">=1.4.4"
+  },
+  "scripts": {
+    "test": "bun test",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "tsc --noEmit",
+    "example": "bun run examples/minimal-server/server.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "0.3.337",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.7",
+    "@types/bun": "^1.4.4",
+    "typescript": "^7.0.2"
+  }
+}

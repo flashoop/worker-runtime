@@ -1,0 +1,6 @@
+# The sandbox boundary, the VM start-up script, the image and redaction need a maintainer's review.
+/src/worker/hooks.ts          @flashoop
+/src/provision/cloudInit.ts   @flashoop
+/image/build.sh               @flashoop
+/src/redact.ts                @flashoop
+/.github/                     @flashoop

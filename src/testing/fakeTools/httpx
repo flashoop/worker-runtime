@@ -1,0 +1,17 @@
+#!/bin/bash
+# Test stand-in for httpx: contacts nothing. Prints one JSON line per target read from stdin,
+# then a line about a host outside every scope and a redirect to one (the wrapper must drop
+# both). A target containing "slow" makes it hang (for the time limit).
+echo "argv: $*" >&2
+echo "env: $(env | cut -d= -f1 | sort | tr '\n' ' ')" >&2
+first=""
+while IFS= read -r t; do
+  [ -z "$t" ] && continue
+  case "$t" in *slow*) exec sleep 60 ;; esac
+  case "$t" in http://* | https://*) u="$t" ;; *) u="https://$t/" ;; esac
+  [ -z "$first" ] && first="$u"
+  printf '{"input":"%s","url":"%s","status_code":200,"title":"Fake page","webserver":"fake/1.0","tech":["Fake"],"a":["203.0.113.7"]}\n' "$t" "$u"
+done
+printf 'not json at all\n'
+printf '{"input":"outside","url":"https://outside.invalid/","status_code":200,"title":"must be dropped"}\n'
+printf '{"input":"%s","url":"%s","status_code":302,"location":"https://elsewhere.invalid/next"}\n' "$first" "$first"

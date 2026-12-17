@@ -1,0 +1,3 @@
+[test]
+# Every test: no request to a real cloud API or the real Anthropic API (stand-ins only, $0).
+preload = ["./src/testing/noRealNet.ts"]
