@@ -1,5 +1,4 @@
-> **Need dual-graph DAG orchestration, enterprise-grade LLM Gate redaction and governance, and
-> in-depth mobile offensive playbooks? Request a trial of the full cloud platform.**
+
 
 # worker-runtime
 
